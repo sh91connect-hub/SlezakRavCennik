@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Slezák-RAV · Možnosti spolupráce v e-mail marketingu</title>
+  <meta name="description" content="Cenová nabídka e-mail marketing systému pro Slezák-RAV: základní automatizace, doporučený prodejní systém a kompletní e-mail marketing s Ecomail CDP & Analytics."/>
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --bg-soft: #f4f7fb;
+      --paper: #ffffff;
+      --cream: #fff7ea;
+      --ink: #151820;
+      --ink-2: #202634;
+      --muted: #626977;
+      --line: rgba(21, 24, 32, .10);
+      --blue: #1f5fbf;
+      --blue-2: #0f3775;
+      --cyan: #47b7e8;
+      --orange: #f59b2f;
+      --gold: #ffd36a;
+      --green: #2f8f5b;
+      --red: #d94736;
+      --grad: linear-gradient(135deg, #0f3775 0%, #1f5fbf 48%, #47b7e8 100%);
+      --grad-warm: linear-gradient(135deg, #f59b2f 0%, #ffd36a 100%);
+      --shadow: 0 24px 70px rgba(21, 24, 32, .10);
+      --shadow-soft: 0 16px 44px rgba(21, 24, 32, .07);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    strong { color: var(--ink); }
+    .section-dark strong { color: #fff; }
+
+    /*
+      ASSETY PRO GITHUB
+      Vytvoř složku /assets vedle index.html a nahraj:
+      assets/almao-logo.webp
+      assets/stefan-hrusovsky.webp
+    */
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(251, 250, 247, .88);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 15px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -.02em;
+    }
+    .brand-logo { width: 118px; height: auto; display: block; }
+    .brand-fallback {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--grad);
+      color: #fff;
+      font-weight: 950;
+    }
+    .nav-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .pill {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.72);
+      font-weight: 750;
+    }
+
+    .page { overflow: hidden; }
+    section { position: relative; padding: 94px 22px; }
+    .section-soft { background: var(--bg); }
+    .section-paper { background: var(--bg-soft); }
+    .section-dark {
+      background:
+        radial-gradient(circle at 13% 10%, rgba(71, 183, 232, .20), transparent 30%),
+        radial-gradient(circle at 88% 22%, rgba(245, 155, 47, .18), transparent 32%),
+        var(--ink);
+      color: #fff;
+    }
+    .container { max-width: var(--max); margin: 0 auto; position: relative; z-index: 2; }
+
+    .hero {
+      min-height: 660px;
+      display: grid;
+      align-items: center;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(71, 183, 232, .28), transparent 30%),
+        radial-gradient(circle at 12% 18%, rgba(31, 95, 191, .14), transparent 31%),
+        var(--bg);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      margin-bottom: 24px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 30px rgba(21, 24, 32, .05);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 850;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 1080px;
+      margin-bottom: 24px;
+      font-size: clamp(44px, 7vw, 82px);
+      line-height: 1.03;
+      letter-spacing: -.045em;
+      font-weight: 940;
+    }
+    h2 {
+      max-width: 930px;
+      margin-bottom: 20px;
+      font-size: clamp(34px, 4.8vw, 62px);
+      line-height: 1.06;
+      letter-spacing: -.034em;
+      font-weight: 920;
+    }
+    h3 {
+      margin-bottom: 10px;
+      font-size: 24px;
+      line-height: 1.18;
+      letter-spacing: -.02em;
+      font-weight: 900;
+    }
+    .gradient-text {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead {
+      max-width: 860px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: clamp(18px, 2vw, 22px);
+      line-height: 1.72;
+    }
+    .section-dark .lead { color: rgba(255,255,255,.76); }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      font-weight: 950;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+    .section-label::before {
+      content: "";
+      width: 38px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--grad);
+    }
+    .section-dark .section-label { color: var(--cyan); }
+
+    .meta-strip {
+      margin-top: 38px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      overflow: hidden;
+      border-radius: 24px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+    .meta-strip div { padding: 17px 18px; border-right: 1px solid var(--line); }
+    .meta-strip div:last-child { border-right: 0; }
+    .meta-k {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .meta-v { display: block; font-weight: 900; line-height: 1.24; }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: .95fr 1.08fr .95fr;
+      gap: 22px;
+      margin-top: 48px;
+      align-items: stretch;
+    }
+    .price-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 32px;
+      color: #fff;
+      box-shadow: 0 26px 66px rgba(0,0,0,.16);
+    }
+    .price-card.recommended {
+      transform: scale(1.045);
+      background:
+        linear-gradient(var(--ink), var(--ink)) padding-box,
+        linear-gradient(135deg, #f59b2f 0%, #ffd36a 100%) border-box;
+      border: 2px solid transparent;
+      box-shadow: 0 26px 86px rgba(245,155,47,.24);
+      z-index: 2;
+    }
+    .badge {
+      display: inline-flex;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--grad-warm);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .price-card h3 {
+      color: #fff;
+      font-size: 27px;
+      margin-bottom: 12px;
+    }
+    .phase-sub {
+      color: rgba(255,255,255,.66);
+      font-size: 15px;
+      margin-bottom: 24px;
+      min-height: 48px;
+    }
+    .price {
+      margin: 0 0 8px;
+      font-size: 32px;
+      line-height: 1.12;
+      letter-spacing: -.02em;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+    .price-note {
+      color: rgba(255,255,255,.60);
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 26px;
+    }
+    .divider {
+      height: 1px;
+      width: 100%;
+      background: rgba(255,255,255,.14);
+      margin: 24px 0;
+    }
+    .features {
+      display: grid;
+      gap: 13px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      color: rgba(255,255,255,.78);
+      font-size: 15.5px;
+    }
+    .features li {
+      position: relative;
+      padding-left: 26px;
+    }
+    .features li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--gold);
+      font-weight: 950;
+    }
+    .duration {
+      margin-top: 28px;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.07);
+      color: #fff;
+      font-weight: 880;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 44px;
+      align-items: stretch;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 18px;
+      margin-top: 44px;
+    }
+    .card {
+      border-radius: var(--radius-lg);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 30px;
+      box-shadow: var(--shadow-soft);
+    }
+    .card p { color: var(--muted); margin-bottom: 0; }
+    .note-card {
+      background:
+        radial-gradient(circle at 12% 12%, rgba(71, 183, 232, .18), transparent 33%),
+        #f7fbff;
+      border-color: rgba(31, 95, 191, .16);
+    }
+    .warm-card {
+      background:
+        radial-gradient(circle at 12% 12%, rgba(245, 155, 47, .18), transparent 33%),
+        var(--cream);
+      border-color: rgba(245, 155, 47, .20);
+    }
+
+    .mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 44px;
+      margin-bottom: 20px;
+      padding: 0 12px;
+      border-radius: 15px;
+      background: var(--grad);
+      color: #fff;
+      font-weight: 950;
+    }
+    .software-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 22px;
+      margin-top: 32px;
+      background: #fff;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--line);
+    }
+    .software-table th,
+    .software-table td {
+      padding: 18px 16px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    .software-table th {
+      background: #f7fbff;
+      color: var(--ink);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .software-table td {
+      color: var(--muted);
+      font-weight: 720;
+    }
+    .software-table tr:last-child td { border-bottom: 0; }
+
+    .warning-box {
+      margin-top: 28px;
+      padding: 22px;
+      border-radius: 24px;
+      background: var(--cream);
+      border: 1px solid rgba(245, 155, 47, .26);
+      color: var(--muted);
+      box-shadow: var(--shadow-soft);
+    }
+    .warning-box strong { color: var(--ink); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 18px;
+      margin-top: 44px;
+    }
+    .step {
+      min-height: 210px;
+      padding: 28px;
+      border-radius: 24px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+    .step-num {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+      border-radius: 16px;
+      background: var(--grad);
+      color: #fff;
+      font-weight: 950;
+    }
+    .step p { color: var(--muted); margin-bottom: 0; }
+
+    .cta-card {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .cta-left, .cta-right { padding: clamp(34px, 5vw, 58px); }
+    .cta-left {
+      background:
+        radial-gradient(circle at 12% 12%, rgba(71, 183, 232, .18), transparent 33%),
+        #f7fbff;
+    }
+    .cta-right { border-left: 1px solid var(--line); }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: var(--grad);
+      color: #fff;
+      font-weight: 950;
+      box-shadow: 0 16px 34px rgba(31,95,191,.22);
+    }
+    .btn.secondary {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+    .avatar-photo {
+      width: 98px;
+      height: 98px;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 28px;
+      margin-bottom: 22px;
+      border: 3px solid #fff;
+      box-shadow: 0 18px 42px rgba(31,95,191,.18);
+    }
+    .fallback-avatar {
+      width: 98px;
+      height: 98px;
+      display: grid;
+      place-items: center;
+      border-radius: 28px;
+      margin-bottom: 22px;
+      background: var(--grad);
+      color: #fff;
+      font-size: 34px;
+      font-weight: 950;
+    }
+
+    footer {
+      padding: 34px 22px;
+      background: var(--ink);
+      color: rgba(255,255,255,.62);
+      font-size: 14px;
+    }
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      section { padding: 74px 20px; }
+      .hero { min-height: auto; }
+      .meta-strip, .pricing-grid, .grid-2, .grid-3, .steps, .cta-card {
+        grid-template-columns: 1fr;
+      }
+      .price-card.recommended { transform: none; }
+      .meta-strip div { border-right: 0; border-bottom: 1px solid var(--line); }
+      .meta-strip div:last-child { border-bottom: 0; }
+      .cta-right { border-left: 0; border-top: 1px solid var(--line); }
+      .software-table { display: block; overflow-x: auto; white-space: nowrap; }
+    }
+    @media (max-width: 640px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      .nav-meta { justify-content: flex-start; }
+      h1 { font-size: clamp(40px, 13vw, 58px); }
+      h2 { font-size: clamp(32px, 10vw, 46px); }
+      .card, .step { padding: 24px; }
+      .price-card { padding: 24px; }
+      .price { font-size: 28px; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <nav aria-label="Hlavní navigace" class="nav">
+      <a aria-label="Almao" class="brand" href="#top">
+        <img alt="Almao" class="brand-logo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'brand-fallback',textContent:'A'}))" src="assets/almao-logo.webp"/>
+      </a>
+      <div class="nav-meta">
+        <span class="pill">Pro Slezák-RAV</span>
+        <span class="pill">Cenová nabídka e-mail marketingu</span>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section-soft" aria-label="Úvod">
+      <div class="container">
+        <div class="eyebrow">💧 Tři možnosti spolupráce v Ecomailu</div>
+        <h1>E-mail marketing pro značku,<br>která nestaví jen na ceně,<br><span class="gradient-text">ale na důvěře a kvalitě.</span></h1>
+        <p class="lead">
+          Cílem není jen „posílat newslettery“. Cílem je vytvořit systém, který zachytí nové kontakty, pracuje s vlastním publikem, vrací rozpracované nákupy, navazuje po objednávce a postupně pomáhá budovat vztah se zákazníky Slezák-RAV.
+        </p>
+
+        <div class="meta-strip">
+          <div><span class="meta-k">E-shop</span><span class="meta-v">slezak-rav.cz</span></div>
+          <div><span class="meta-k">Nástroj</span><span class="meta-v">Ecomail</span></div>
+          <div><span class="meta-k">Doporučení</span><span class="meta-v">Varianta 2 · Prodejní systém</span></div>
+          <div><span class="meta-k">Software</span><span class="meta-v">Ecomail tarif zvlášť</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-paper" id="proc">
+      <div class="container">
+        <span class="section-label">Princip nabídky</span>
+        <h2>Nejdřív systém. Potom škálování.</h2>
+        <p class="lead">
+          Slezák-RAV má silnou značku, vlastní výrobu, designové produkty, nadstandardní záruku a důvěryhodný příběh. To je přesně typ značky, kde e-mail marketing nemá fungovat jen jako slevový kanál, ale jako vlastní obchodní a vztahový systém.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="mini">01</span>
+            <h3>Zachytit kontakt</h3>
+            <p>Návštěvník nemusí být připravený koupit hned. Proto potřebujeme důvod, aby zanechal e-mail a e-shop s ním mohl dál pracovat.</p>
+          </article>
+          <article class="card">
+            <span class="mini">02</span>
+            <h3>Vrátit zájem</h3>
+            <p>Opuštěný košík často není konec. U vodovodních baterií, sprchového programu a náhradních dílů zákazník často porovnává a potřebuje se vrátit.</p>
+          </article>
+          <article class="card">
+            <span class="mini">03</span>
+            <h3>Budovat vztah</h3>
+            <p>Po nákupu vzniká prostor pro poděkování, podporu, recenzi, meniny a další přirozený kontakt bez tlačení na slevu.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-dark" id="cennik">
+      <div class="container">
+        <span class="section-label">Investice</span>
+        <h2>Tři varianty spolupráce</h2>
+        <p class="lead">
+          Všechny tři varianty jsou postavené tak, aby dávaly obchodní smysl. Základ už obsahuje víc než jen formulář. Doporučená varianta přidává reaktivaci, opuštěné prohlížení a chytřejší logiku napříč automatizacemi. Nejvyšší varianta počítá s nejkomplexnějším nastavením a možností smart doporučení při odpovídajícím tarifu Ecomailu.
+        </p>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Varianta 1</h3>
+            <div class="phase-sub">Funkční základ</div>
+            <div class="price">18 500 Kč</div>
+            <div class="price-note">funkční základ bez zbytečného osekání</div>
+            <div class="divider"></div>
+            <ul class="features">
+              <li>technická kontrola Ecomailu</li>
+              <li>základní nastavení odesílací domény</li>
+              <li>formulář / pop-up pro sběr kontaktů</li>
+              <li><strong>uvítací série 2 e-maily</strong></li>
+              <li><strong>opuštěný košík 2 e-maily</strong></li>
+              <li><strong>ponákupová série 2 e-maily</strong></li>
+              <li><strong>automatizace k meninám</strong></li>
+              <li>1 custom HTML framework</li>
+              <li>základní měření a kontrola spuštění</li>
+            </ul>
+            <div class="duration">Trvání: 4–5 týdnů</div>
+          </article>
+
+          <article class="price-card recommended">
+            <span class="badge">Doporučuji</span>
+            <h3>Varianta 2</h3>
+            <div class="phase-sub">Prodejní systém</div>
+            <div class="price">27 000 Kč</div>
+            <div class="price-note">doporučená varianta pro první růst</div>
+            <div class="divider"></div>
+            <ul class="features">
+              <li>vše z Varianty 1</li>
+              <li><strong>uvítací série 2 e-maily</strong></li>
+              <li><strong>opuštěný košík 2 e-maily</strong></li>
+              <li><strong>ponákupová série 2 e-maily</strong></li>
+              <li><strong>automatizace k meninám</strong></li>
+              <li><strong>reaktivační automatizace 2 e-maily</strong></li>
+              <li><strong>opuštěné prohlížení</strong></li>
+              <li>segmentace podle hlavního zájmu</li>
+              <li>kategorie: baterie, sprchy, doplňky, sifony/výpustě/ventily, náhradní díly</li>
+              <li><strong>ochranná logika frekvence: max. 1 e-mail za 72 hodin</strong></li>
+              <li>nastavení priorit mezi automatizacemi, aby se e-maily nepřekrývaly</li>
+              <li>2 kola úprav po spuštění</li>
+              <li>vyhodnocení prvních dat a doporučení dalšího kroku</li>
+            </ul>
+            <div class="duration">Trvání: 5–6 týdnů</div>
+          </article>
+
+          <article class="price-card">
+            <h3>Varianta 3</h3>
+            <div class="phase-sub">Kompletní e-mail marketing + CDP</div>
+            <div class="price">42 000 Kč</div>
+            <div class="price-note">komplexnější logika a smart vrstva</div>
+            <div class="divider"></div>
+            <ul class="features">
+              <li>vše z Varianty 2</li>
+              <li><strong>nejkomplexnější logika napříč automatizacemi</strong></li>
+              <li>pokročilejší větvení podle chování zákazníka</li>
+              <li>robustnější reaktivační systém</li>
+              <li>pokročilejší práce s opuštěným prohlížením</li>
+              <li>lepší prioritizace automatizací a stop podmínek</li>
+              <li><strong>ochranná logika frekvence: max. 1 e-mail za 72 hodin</strong></li>
+              <li><strong>Ecomail CDP & Analytics příprava / nastavení podle tarifu</strong></li>
+              <li><strong>smart doporučení produktů pouze v nejvyšším tarifu Ecomailu</strong></li>
+              <li>pokročilejší segmentace podle chování a nákupní historie</li>
+              <li>strategie newsletterů na 3 měsíce</li>
+              <li>3 kola úprav podle dat</li>
+            </ul>
+            <div class="duration">Trvání: 7–8 týdnů</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-soft" id="software">
+      <div class="container">
+        <span class="section-label">Ecomail a software</span>
+        <h2>Důležité: smart doporučení nejsou v každém tarifu.</h2>
+        <p class="lead">
+          Vše stavím v Ecomailu. Běžné automatizace jako uvítací série, opuštěný košík, ponákupová komunikace, meniny, reaktivace nebo opuštěné prohlížení lze řešit bez CDP vrstvy. Smart doporučení produktů ale patří až do nejvyššího tarifu Ecomailu s CDP & Analytics.
+        </p>
+
+        <table class="software-table" aria-label="Software poznámka k Ecomailu">
+          <thead>
+            <tr>
+              <th>Oblast</th>
+              <th>Varianta 1</th>
+              <th>Varianta 2</th>
+              <th>Varianta 3</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Základní automatizace</td>
+              <td>Ano</td>
+              <td>Ano</td>
+              <td>Ano</td>
+            </tr>
+            <tr>
+              <td>CDP & Analytics</td>
+              <td>Ne</td>
+              <td>Ne / není nutné</td>
+              <td>Podle tarifu a dat</td>
+            </tr>
+            <tr>
+              <td>Smart doporučení</td>
+              <td>Ne</td>
+              <td>Ne</td>
+              <td>Ano, pouze v nejvyšším tarifu Ecomailu s CDP/Analytics</td>
+            </tr>
+            <tr>
+              <td>Software náklad</td>
+              <td colspan="3">Ecomail tarif není součástí implementační ceny. Před spuštěním se ověří aktuální tarif podle velikosti databáze, potřebných funkcí a platného ceníku Ecomailu.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="warning-box">
+          <strong>Moje doporučení:</strong> Začít Variantou 2. Neplatit hned nejvyšší Ecomail tarif jen kvůli smart doporučením, dokud nemáme postavený základ, funkční automatizace a první data. Varianta 3 dává smysl ve chvíli, kdy už chceme databázi, chování zákazníků a produktová doporučení využívat naplno.
+        </div>
+      </div>
+    </section>
+
+    <section class="section-paper" id="proc-varianta-2">
+      <div class="container">
+        <span class="section-label">Doporučení</span>
+        <h2>Proč doporučuji Variant 2</h2>
+        <p class="lead">
+          Základní varianta už je funkční, ale stále je hlavně start. Varianta 2 je nejlepší první krok, protože přidává reaktivaci, opuštěné prohlížení a hlavně chytřejší logiku napříč automatizacemi. Díky tomu zákazník nedostává e-maily příliš často a systém nepůsobí otravně.
+        </p>
+
+        <div class="grid-2">
+          <article class="card note-card">
+            <h3>Co klient dostane hned</h3>
+            <p>
+              Sběr kontaktů, uvítací sérii ve 2 e-mailech, opuštěný košík ve 2 e-mailech, ponákupovou sérii ve 2 e-mailech, meniny, reaktivaci, opuštěné prohlížení a ochrannou logiku, aby zákazník nedostal více než jeden e-mail za 72 hodin.
+            </p>
+          </article>
+          <article class="card warm-card">
+            <h3>Proč je to obchodně silné</h3>
+            <p>
+              Nejde jen o hezké e-maily. Varianta 2 vytváří systém, který pracuje s návštěvníkem, košíkem, zákazníkem i neaktivním kontaktem. Zároveň hlídá frekvenci komunikace, což snižuje riziko odhlášení a zvyšuje šanci, že e-maily budou působit užitečně, ne otravně.
+            </p>
+          </article>
+        </div>
+      </div>
+    
+        <div class="warning-box">
+          <strong>Proč je důležitá logika 72 hodin:</strong> Pokud zákazník spadne do více automatizací najednou, snadno se může stát, že dostane příliš mnoho e-mailů v krátkém čase. Proto bude ve Variante 2 a 3 nastavená ochranná logika, aby napříč automatizacemi nechodil e-mail častěji než jednou za 72 hodin. Je to praktičtější, méně agresivní a snižuje riziko odhlášení.
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section-soft" id="postup">
+      <div class="container">
+        <span class="section-label">Jak dál</span>
+        <h2>Postup po výběru varianty</h2>
+        <div class="steps">
+          <article class="step">
+            <span class="step-num">01</span>
+            <h3>Výběr varianty</h3>
+            <p>Potvrdíme rozsah podle toho, jak rychle chcete systém postavit.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">02</span>
+            <h3>Kontrola Ecomailu</h3>
+            <p>Ověříme tarif, napojení, data, doménu, kontakty a technické možnosti.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">03</span>
+            <h3>Realizace</h3>
+            <p>Připravím texty, šablony, automatizace, segmenty a měření.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">04</span>
+            <h3>Spuštění a ladění</h3>
+            <p>Po spuštění zkontrolujeme první data a upravíme slabá místa.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-soft" id="kontakt">
+      <div class="container">
+        <div class="cta-card">
+          <div class="cta-left">
+            <span class="section-label">Závěr</span>
+            <h2>Za mě: Varianta 2 jako nejlepší start.</h2>
+            <p class="lead">
+              Má dostatečný rozsah na to, aby vytvořila skutečný e-mail marketing systém, ale ještě klienta netlačí do nejvyššího Ecomail tarifu kvůli smart doporučením. Zároveň už obsahuje reaktivaci, opuštěné prohlížení a ochrannou logiku 72 hodin, díky které se automatizace navzájem nepřebíjejí.
+            </p>
+            <div class="btns">
+              <a class="btn" href="mailto:s.hrusovsky@almao.cz?subject=Slez%C3%A1k-RAV%20-%20cenov%C3%A1%20nab%C3%ADdka%20e-mail%20marketing">✉ Napsat Štefanovi</a>
+              <a class="btn secondary" href="tel:+420705988788">Zavolat: +420 705 988 788</a>
+            </div>
+          </div>
+          <div class="cta-right">
+            <img alt="Štefan Hrušovský" class="avatar-photo" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fallback-avatar',textContent:'ŠH'}))" src="assets/stefan-hrusovsky.webp"/>
+            <h3>Štefan Hrušovský</h3>
+            <p><strong>Almao · e-mail marketing</strong></p>
+            <p style="color:var(--muted)">
+              Pomáhám e-shopům v SK/CZ trhu nastavit e-mail marketing tak, aby nebyl jen o newsletterech, ale o systému na vlastní publikum, automatizace a opakované nákupy.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© Almao · Štefan Hrušovský</span>
+      <span>Pro Slezák-RAV</span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
